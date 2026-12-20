@@ -72,7 +72,10 @@
         <img class="avatar" src="profile.jpg" width="80" height="80" alt="">
       </div>
       <div class="hero-body">
-        <h1>TAN Yuanhong <span class="nickname">(Leo)</span> <span class="name-zh" lang="zh-Hans">谭源鸿</span></h1>
+        <h1 class="name-lockup">
+          <span class="name-zh" lang="zh-Hans">谭源鸿</span>
+          <span class="name-en">TAN Yuanhong <span class="nickname">(Leo)</span></span>
+        </h1>
         <p class="role">Senior Software Engineer at TikTok · Singapore</p>
         <p class="lead">I build backend systems that other teams depend on, along with the evaluation and staged-rollout tooling that makes them safe to change. Lately that means catalog data pipelines and distributed infrastructure for AI agents.</p>
         <div class="contact-bar">
@@ -344,15 +347,24 @@
                 btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>';
                 status.textContent = '';
               }, 1600);
-            });
+            }).catch(function () {});
           });
           box.append(btn, status);
         }
       }
 
-      // Print everything, including collapsed sections.
+      // Print everything, including collapsed sections, then restore prior state.
       window.addEventListener('beforeprint', function () {
-        document.querySelectorAll('details.more').forEach(function (d) { d.open = true; });
+        document.querySelectorAll('details.more:not([open])').forEach(function (d) {
+          d.dataset.printOpened = '1';
+          d.open = true;
+        });
+      });
+      window.addEventListener('afterprint', function () {
+        document.querySelectorAll('details.more[data-print-opened]').forEach(function (d) {
+          d.open = false;
+          delete d.dataset.printOpened;
+        });
       });
     })();
   </script>
