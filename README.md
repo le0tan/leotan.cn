@@ -1,6 +1,6 @@
 # [leotan.cn](https://leotan.cn)
 
-Personal site for Yuanhong Tan. The HTML, CSS, portrait and font are all in `public/`. No build step or package installation is required.
+Personal homepage for TAN Yuanhong (Leo). Built with standalone HTML and CSS in `public/` — no build step or package installation required. A small inline script assembles the clickable email address and its copy button.
 
 ## Preview
 
