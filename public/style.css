@@ -45,3 +45,4 @@ nav a + a { margin-left: 1em; }
   header { text-align: center; margin-bottom: 2rem; }
   h1 { font-size: min(11vw, 2.8rem); }
 }
+li + li { margin-top: .55em; }
